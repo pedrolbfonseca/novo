@@ -1,0 +1,35 @@
+Atualizações de cor para Suppliers.tsx:
+
+SUBSTITUIR TODAS AS OCORRÊNCIAS DE:
+
+1. AccordionItem classes:
+   DE: className="border-2 border-primary/30 rounded-xl px-6 bg-gradient-to-br from-black/50 to-primary/10 hover:border-primary/50 transition-all duration-300"
+   PARA: className="border-2 border-gray-200 rounded-xl px-6 bg-white hover:border-primary/50 transition-all duration-300"
+
+2. AccordionTrigger:
+   DE: className="text-white hover:text-primary text-left text-lg font-semibold py-6"
+   PARA: className="text-gray-900 hover:text-primary text-left text-lg font-semibold py-6"
+
+3. AccordionContent:
+   DE: className="text-white/80 space-y-[X] text-base leading-relaxed pb-6"
+   PARA: className="text-gray-600 space-y-[X] text-base leading-relaxed pb-6"
+
+4. Texto dentro de AccordionContent:
+   DE: text-white
+   PARA: text-gray-900
+
+5. Backgrounds com gradient escuro:
+   DE: bg-gradient-to-br from-black/80 via-primary/5 to-black/80
+   PARA: bg-white (ou premium-card border-2 border-gray-100)
+
+6. Backgrounds internos escuros:
+   DE: bg-black/40
+   PARA: bg-gray-50
+
+7. Bordas internas:
+   DE: border-primary/20 ou border-accent/20
+   PARA: border-gray-200
+
+8. Card headers com glow:
+   DE: shadow-[0_0_40px_rgba(220,38,38,0.5)]
+   PARA: shadow-lg

@@ -1,0 +1,393 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Modern Clean Theme - Less Red, More Contrast */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 84% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 96%;
+    --ring: 0 84% 55%;
+
+    /* Clean Brand Colors - Strategic Red */
+    --red-accent: 0 84% 55%;
+    --red-dark: 0 84% 45%;
+    --red-light: 0 84% 65%;
+    --dark-bg: 0 0% 7%;
+    --dark-card: 0 0% 10%;
+    --light-bg: 0 0% 98%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(0 84% 55%) 0%, hsl(0 84% 45%) 100%);
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 7%) 0%, hsl(0 0% 10%) 100%);
+    --gradient-light: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-red: 0 10px 30px -10px hsl(0 84% 55% / 0.2);
+    --shadow-elegant: 0 10px 40px -10px hsl(0 0% 0% / 0.1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 84% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 14%;
+    --ring: 0 84% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 500;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black tracking-tight;
+  }
+
+  /* Premium typography scale */
+  .text-display {
+    @apply text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tighter;
+  }
+
+  .text-hero {
+    @apply text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight;
+  }
+
+  .text-section {
+    @apply text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight;
+  }
+
+  /* Modern effects - Strategic red only */
+  .red-glow {
+    text-shadow: 0 2px 10px hsl(0 84% 55% / 0.3);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid hsl(0 0% 90%);
+  }
+
+  .glass-effect-dark {
+    backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .premium-card {
+    background: hsl(0 0% 100%);
+    border: 1px solid hsl(0 0% 90%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .premium-card-dark {
+    background: hsl(0 0% 10%);
+    border: 1px solid hsl(0 0% 20%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Smooth animations - Less aggressive */
+  @keyframes red-pulse {
+    0%, 100% {
+      box-shadow: 0 0 15px hsl(0 84% 55% / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 25px hsl(0 84% 55% / 0.4);
+    }
+  }
+
+  @keyframes float-elegant {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+    66% {
+      transform: translateY(-5px) rotate(-1deg);
+    }
+  }
+
+  @keyframes scale-in-premium {
+    0% {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Smooth button animations */
+  @keyframes button-pulse-slow {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 4px 20px hsl(0 84% 55% / 0.2);
+    }
+    50% {
+      transform: scale(1.02);
+      box-shadow: 0 6px 30px hsl(0 84% 55% / 0.3);
+    }
+  }
+
+  @keyframes blink-red-white {
+    0%, 100% {
+      background-color: rgb(220, 38, 38);
+      color: white;
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+    }
+    50% {
+      background-color: white;
+      color: rgb(220, 38, 38);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  @keyframes button-hover-slow {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+  }
+
+  .animate-red-pulse {
+    animation: red-pulse 6s ease-in-out infinite;
+  }
+
+  /* Realistic Floating Money Animation - Wind Effect */
+  @keyframes float-money-realistic {
+    0% {
+      transform: translateY(-15%) translateX(0) rotate(var(--rotation-start)) scale(var(--scale));
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    25% {
+      transform: translateY(25vh) translateX(calc(var(--drift-x) * 0.3)) rotate(calc(var(--rotation-start) + (var(--rotation-end) - var(--rotation-start)) * 0.25)) scale(var(--scale));
+    }
+    50% {
+      transform: translateY(50vh) translateX(calc(var(--drift-x) * 0.7)) rotate(calc(var(--rotation-start) + (var(--rotation-end) - var(--rotation-start)) * 0.5)) scale(var(--scale));
+    }
+    75% {
+      transform: translateY(75vh) translateX(var(--drift-x)) rotate(calc(var(--rotation-start) + (var(--rotation-end) - var(--rotation-start)) * 0.75)) scale(var(--scale));
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(115vh) translateX(calc(var(--drift-x) * 1.2)) rotate(var(--rotation-end)) scale(var(--scale));
+      opacity: 0;
+    }
+  }
+
+  .animate-float-money-realistic {
+    animation: float-money-realistic linear infinite;
+    --rotation-start: 0deg;
+    --rotation-end: 360deg;
+    --drift-x: 0px;
+    --scale: 1;
+  }
+
+  .animate-button-pulse-slow {
+    animation: button-pulse-slow 8s ease-in-out infinite;
+  }
+
+  .animate-float-elegant {
+    animation: float-elegant 12s ease-in-out infinite;
+  }
+
+  .animate-scale-in-premium {
+    animation: scale-in-premium 1.2s ease-out;
+  }
+
+  /* Hover effects mais lentos */
+  .hover-scale-slow {
+    transition: transform 0.8s ease-out;
+  }
+
+  .hover-scale-slow:hover {
+    transform: scale(1.05);
+  }
+
+  /* Animações para bolhas */
+  @keyframes bubble-float {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      transform: translateY(-20px) scale(1.1);
+    }
+  }
+
+  @keyframes bubble-pulse {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes bubble-drift {
+    0% {
+      transform: translateX(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateX(30px) rotate(120deg);
+    }
+    66% {
+      transform: translateX(-20px) rotate(240deg);
+    }
+    100% {
+      transform: translateX(0px) rotate(360deg);
+    }
+  }
+
+  .animate-bubble-float {
+    animation: bubble-float 8s ease-in-out infinite;
+  }
+
+  .animate-bubble-pulse {
+    animation: bubble-pulse 6s ease-in-out infinite;
+  }
+
+  .animate-bubble-drift {
+    animation: bubble-drift 20s linear infinite;
+  }
+
+  /* Efeito de camadas de profundidade */
+  .bubble-layer-1 {
+    animation: bubble-float 12s ease-in-out infinite, bubble-drift 25s linear infinite;
+  }
+
+  .bubble-layer-2 {
+    animation: bubble-pulse 10s ease-in-out infinite, bubble-drift 30s linear infinite reverse;
+  }
+
+  .bubble-layer-3 {
+    animation: bubble-float 15s ease-in-out infinite, bubble-drift 35s linear infinite;
+  }
+
+  /* Partículas flutuantes */
+  @keyframes float-particle {
+    0% {
+      transform: translateY(0px) translateX(0px);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.5;
+    }
+    90% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(50px);
+      opacity: 0;
+    }
+  }
+
+  .animate-float-particle {
+    animation: float-particle linear infinite;
+  }
+
+  /* Pulse lento */
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 8s ease-in-out infinite;
+  }
+
+  .animate-blink-red-white {
+    animation: blink-red-white 1s ease-in-out infinite;
+  }
+}
